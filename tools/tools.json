@@ -1,0 +1,27 @@
+[
+    {
+      "type": "function",
+      "name": "get_order",
+      "description": "Get item, price, quantity and status of an order",
+      "parameters": {
+        "type": "object",
+        "properties": {"order_id": {"type": "string"}},
+        "required": ["order_id"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "order_total",
+      "description": "Calculate the total cost from price and quantity",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "price": {"type": "number"},
+          "quantity": {"type": "number"}
+        },
+        "required": ["price", "quantity"],
+        "additionalProperties": false
+      }
+    }
+  ]
