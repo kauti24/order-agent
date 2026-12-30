@@ -9,4 +9,4 @@ def get_order(order_id):
 
 
 def order_total(price, quantity):
-    return {"total": price + quantity}
+    return {"total": price * quantity}
