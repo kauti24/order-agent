@@ -1,0 +1,31 @@
+name: Ask agent
+
+on:
+  workflow_dispatch:
+    inputs:
+      question:
+        description: Question for the agent
+        required: true
+        default: What is the total for order 101?
+
+permissions:
+  contents: read
+
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      MODEL_NAME: ${{ vars.MODEL_NAME }}
+      MAX_STEPS: ${{ vars.MAX_STEPS }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: echo "$QUESTION" | python agent.py
+        env:
+          QUESTION: ${{ inputs.question }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
